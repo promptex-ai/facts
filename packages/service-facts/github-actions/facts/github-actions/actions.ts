@@ -320,4 +320,67 @@ export const actionsFacts = [
       }),
     },
   ),
+  mf.statement(
+    'masked-value-not-output',
+    "值用 `::add-mask::` 遮蔽之後，就不能再把它設成 output。官方文件寫「after you mask a value, you won't be able to set that value as an output」，並說要在 job 或 workflow 之間傳遮蔽過的值，要先把它存進密鑰庫，後面的 job 或 workflow 再從密鑰庫取",
+    {
+      title: '遮蔽過的值不能設成 output',
+      topics: ['secrets', 'workflow-commands'],
+      verify: {
+        probe: {
+          kind: 'hash',
+          anchor: "after you mask a value, you won't be able to set that value as an output",
+          hash: 'sha256:d4de0cf6969116c4',
+        },
+        verifiedOn: '2026-12-03',
+        screenedThrough: '2026-12-03',
+      },
+      source: observedDoc({
+        url: 'https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands',
+        fetched: '2026-12-03',
+      }),
+    },
+  ),
+  mf.statement(
+    'dependabot-secrets',
+    'Dependabot 事件觸發的 workflow run，能用的 secrets 只有 Dependabot secrets，GitHub Actions 的 secrets 不能用。這一頁沒有寫 `id-token` 或 OIDC，所以 Dependabot 觸發的 run 能不能取得 OIDC token，官方文件沒有說明',
+    {
+      title: 'Dependabot 觸發的 run 只有 Dependabot secrets',
+      topics: ['secrets', 'dependabot'],
+      verify: {
+        probe: {
+          kind: 'hash',
+          anchor: 'the only secrets available to the workflow are Dependabot secrets',
+          hash: 'sha256:c8179a3ae128ac00',
+        },
+        verifiedOn: '2026-12-03',
+        screenedThrough: '2026-12-03',
+      },
+      source: observedDoc({
+        url: 'https://docs.github.com/en/code-security/reference/supply-chain-security/troubleshoot-dependabot/dependabot-on-actions',
+        fetched: '2026-12-03',
+      }),
+    },
+  ),
+  mf.statement(
+    'dependabot-token-read-only',
+    'Dependabot 事件觸發的 workflow run，預設拿到唯讀權限的 `GITHUB_TOKEN`。要加權限時在 workflow 用 `permissions` 鍵',
+    {
+      title: 'Dependabot 觸發的 run 的 GITHUB_TOKEN 預設唯讀',
+      topics: ['github-token', 'dependabot'],
+      verify: {
+        probe: {
+          kind: 'hash',
+          anchor: 'get a GITHUB_TOKEN with read-only permissions',
+          hash: 'sha256:36f5b17644a3f181',
+        },
+        verifiedOn: '2026-12-03',
+        screenedThrough: '2026-12-03',
+      },
+      source: observedDoc({
+        url: 'https://docs.github.com/en/code-security/reference/supply-chain-security/troubleshoot-dependabot/dependabot-on-actions',
+        fetched: '2026-12-03',
+      }),
+    },
+  ),
 ]
