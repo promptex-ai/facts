@@ -1,4 +1,4 @@
-import { factsOf, observedDoc } from 'fact-kit'
+import { factsOf, observedDoc, observedSpike } from 'fact-kit'
 
 const mf = factsOf({
   tool: 'github-actions',
@@ -381,6 +381,25 @@ export const actionsFacts = [
         url: 'https://docs.github.com/en/code-security/reference/supply-chain-security/troubleshoot-dependabot/dependabot-on-actions',
         fetched: '2026-12-03',
       }),
+    },
+  ),
+  mf.statement(
+    'oidc-ref-by-event',
+    '實跑結果（2026-12-05，workflow 有 `permissions: id-token: write`）：`workflow_run`、`pull_request_target`、`pull_request` 與 Dependabot 推自己分支的 `push`，run 都拿得到 OIDC token，觸發者是 Dependabot 也一樣。token 的 `ref` 依事件而不同。`workflow_run`（接在預設分支的 workflow 後）的 `ref` 是預設分支 `refs/heads/main`。`pull_request_target` 的 `ref` 是 PR 的 base 分支，不是 head 分支，這次 PR 開往 main，所以是 `refs/heads/main`，開往其他分支的 PR 沒有實跑。`pull_request` 的 `ref` 是 `refs/pull/<n>/merge`。Dependabot 的 `push` 的 `ref` 是它的分支 `refs/heads/dependabot/...`。`sub` 的結尾：`workflow_run` 是 `:ref:refs/heads/main`，和 push 預設分支相同。`pull_request_target` 與 `pull_request` 都是 `:pull_request`，所以 `sub` 分不出這兩個事件。`event_name` 記真正的事件名。`pull_request_target` 的 `head_ref` 是 PR 的 head 分支，`job_workflow_ref` 指向預設分支上的 workflow 檔。測試倉庫的 `sub` 擁有者與倉庫段帶不可變 ID，形如 `repo:<owner>@<id>/<repo>@<id>:...`，沒查它是不是組織設定。範圍：只驗了同倉分支開的 PR 與 Dependabot 開的 PR，從 fork 開的 PR 沒有實跑',
+    {
+      title: '各事件的 OIDC token 的 ref 與 sub',
+      topics: ['authentication', 'dependabot'],
+      verify: {
+        probe: {
+          kind: 'manual',
+          reason:
+            '在 `permissions: id-token: write` 的 workflow（觸發事件含 `workflow_run`、`pull_request_target`、`pull_request`）用 `ACTIONS_ID_TOKEN_REQUEST_URL` 取 token，只印 `sub`、`ref`、`event_name`、`job_workflow_ref`、`actor`、`head_ref` 這幾個 claim，不印 token。成立的條件是各事件的 `ref` 與 `sub` 結尾和這筆 fact 寫的一致',
+        },
+        verifiedOn: '2026-12-05',
+        screenedThrough: '2026-12-05',
+      },
+      note: '測試倉庫 unikeel/keyvoke-ci-test，workflow oidc-probe.yml。run id：workflow_run 47388979392、同倉 PR #2 的 pull_request_target 47389095699 與 pull_request 47389095367、Dependabot PR #3 的 pull_request_target 47389888086 與 pull_request 47389893497、Dependabot 推自己分支的 push 47389874916。拿到的 token 只讀 claims，沒有記錄 token 值。官方文件沒說 Dependabot 的 run 能否取得 OIDC，見 `github-actions.dependabot-secrets`，這一筆是實跑補上的觀察',
+      source: observedSpike({ fetched: '2026-12-05' }),
     },
   ),
 ]
