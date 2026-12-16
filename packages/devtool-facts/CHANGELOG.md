@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.6.0](https://github.com/promptex-ai/facts/compare/devtool-facts/v0.5.0...devtool-facts/v0.6.0) (2026-12-16)
+
+
+### Added
+
+* **wrangler:** 補 flagship 指令與 delete 缺 KV 權限時的結束碼 ([#93](https://github.com/promptex-ai/facts/issues/93)) ([398dc9b](https://github.com/promptex-ai/facts/commit/398dc9bcb44060ad4cb68093ae77442c460cb58b))
+* **wrangler:** 補 wrangler delete 刪除 Worker 的行為 ([#97](https://github.com/promptex-ai/facts/issues/97)) ([dd29bae](https://github.com/promptex-ai/facts/commit/dd29baecf807a09d962776c551d7fe8a6b4ccca8))
+
 ## [0.5.0](https://github.com/promptex-ai/facts/compare/devtool-facts/v0.4.0...devtool-facts/v0.5.0) (2026-11-13)
 
 
