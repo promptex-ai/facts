@@ -7,6 +7,8 @@ const accessDoc =
 const permissionsDoc = 'https://docs.github.com/en/packages/learn-github-packages/about-permissions-for-github-packages'
 const actionsDoc =
   'https://docs.github.com/en/packages/managing-github-packages-using-github-actions-workflows/publishing-and-installing-a-package-with-github-actions'
+const deleteDoc = 'https://docs.github.com/en/packages/learn-github-packages/deleting-and-restoring-a-package'
+const restDoc = 'https://docs.github.com/en/rest/packages/packages'
 
 const mf = factsOf({
   tool: 'github',
@@ -203,6 +205,64 @@ export const packagesFacts = [
       },
       note: '2026-10-30 本機實測，n=1，只測一個 gho_ token 與一個套件。官方文件只寫 GitHub Packages 只支援 PAT (classic)（見 packages-npm-pat-classic-only），沒有直接寫 OAuth token 會回 401，所以這筆是實測，不是文件',
       source: { kind: 'observed', basis: 'measured', fetched: '2026-10-30' },
+    },
+  ),
+  mf.statement(
+    'packages-org-delete-rest',
+    '用 REST API `DELETE /orgs/{org}/packages/{package_type}/{package_name}` 刪除組織名下的整個套件。呼叫者要有組織的 admin 權限。npm 這類支援細部權限的 registry，呼叫者還要有該套件的 admin 權限。OAuth app token 與 personal access token (classic) 要有 `read:packages` 與 `delete:packages` 兩個 scope',
+    {
+      title: 'REST API 刪除組織套件的權限與 scope',
+      topics: ['delete', 'token'],
+      verify: {
+        probe: {
+          kind: 'hash',
+          anchor: 'Deletes an entire package in an organization',
+          hash: 'sha256:3f9824f21fec6ae7',
+        },
+        verifiedOn: '2026-12-16',
+        screenedThrough: '2026-12-16',
+      },
+      note: `npm registry 屬於支援細部權限的 registry，見 packages-default-private。${deleteDoc} 另寫用 GraphQL 的 deletePackageVersion 刪版本要 \`read:packages\`、\`delete:packages\` 與 \`repo\` 三個 scope`,
+      source: observedDoc({ url: restDoc, fetched: '2026-12-16' }),
+    },
+  ),
+  mf.statement(
+    'packages-delete-public-download-limit',
+    '公開套件只要有任一版本下載超過 5,000 次，就不能刪除，要聯絡 GitHub support',
+    {
+      title: '下載超過 5,000 次的公開套件不能自己刪',
+      topics: ['delete', 'visibility'],
+      verify: {
+        probe: {
+          kind: 'hash',
+          url: deleteDoc,
+          anchor: 'more than 5,000 downloads',
+          hash: 'sha256:fc02ef1b24eb7124',
+        },
+        verifiedOn: '2026-12-16',
+        screenedThrough: '2026-12-16',
+      },
+      note: `${restDoc} 的刪除端點說明也寫同一句限制`,
+      source: observedDoc({ url: deleteDoc, fetched: '2026-12-16' }),
+    },
+  ),
+  mf.statement(
+    'packages-org-restore-rest',
+    '刪除的組織套件用 REST API `POST /orgs/{org}/packages/{package_type}/{package_name}/restore` 還原。條件是刪除後 30 天內，而且同樣的套件命名空間與版本還沒有被新套件使用。刪除後名稱可以被新套件占用，占用後要先刪掉那個新套件才能還原。呼叫者的權限與刪除相同，token 要有 `read:packages` 與 `write:packages` 兩個 scope',
+    {
+      title: '刪除的組織套件 30 天內可還原',
+      topics: ['delete', 'restore', 'token'],
+      verify: {
+        probe: {
+          kind: 'hash',
+          anchor: 'Restores an entire package in an organization',
+          hash: 'sha256:35ccfefe7860440e',
+        },
+        verifiedOn: '2026-12-16',
+        screenedThrough: '2026-12-16',
+      },
+      note: `${deleteDoc} 也寫 30 天與命名空間沒被重用兩個條件（錨點 "You restore the package within 30 days of its deletion"）。超過 30 天後能否還原，官方沒寫`,
+      source: observedDoc({ url: restDoc, fetched: '2026-12-16' }),
     },
   ),
 ]

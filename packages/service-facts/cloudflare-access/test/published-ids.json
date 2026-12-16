@@ -1,0 +1,7 @@
+{
+  "baseline": "unreleased",
+  "removed": [],
+  "ids": {
+    "cloudflare-access": ["cloudflare-access.service-token-delete"]
+  }
+}

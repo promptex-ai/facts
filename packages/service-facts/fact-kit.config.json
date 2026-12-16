@@ -1,7 +1,9 @@
 {
   "aggregate": {
+    "cloudflare-access": "cloudflare-access-facts",
     "cloudflare-flagship": "cloudflare-flagship-facts",
     "cloudflare-r2": "cloudflare-r2-facts",
+    "cloudflare-workers": "cloudflare-workers-facts",
     "github": "github-facts",
     "github-actions": "github-actions-facts"
   }
