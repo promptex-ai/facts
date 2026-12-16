@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.6.0](https://github.com/promptex-ai/facts/compare/service-facts/v0.5.0...service-facts/v0.6.0) (2026-12-16)
+
+
+### Added
+
+* **service-facts:** add github-actions fact for OIDC token ref by event ([#95](https://github.com/promptex-ai/facts/issues/95)) ([ab36103](https://github.com/promptex-ai/facts/commit/ab361030b7da091cee83373037181adcdc14b115))
+* **service-facts:** 新增 cloudflare-flagship 的 facts ([#92](https://github.com/promptex-ai/facts/issues/92)) ([50a32d4](https://github.com/promptex-ai/facts/commit/50a32d4532004c269ef98039d35116ded664c455))
+* **service-facts:** 補 GitHub Packages 與 Cloudflare 刪除資源的 facts ([#96](https://github.com/promptex-ai/facts/issues/96)) ([2f99591](https://github.com/promptex-ai/facts/commit/2f99591b0a3e7431d36087a4ed7b8c24c88b4f69))
+* **service-facts:** 補遮蔽值不能設成 output 與 Dependabot 觸發的 run 的 github-actions fact ([#94](https://github.com/promptex-ai/facts/issues/94)) ([95137ab](https://github.com/promptex-ai/facts/commit/95137abd7ba1f886baaf5ca2f692bda6ce810ecf))
+
 ## [0.5.0](https://github.com/promptex-ai/facts/compare/service-facts/v0.4.0...service-facts/v0.5.0) (2026-11-13)
 
 
