@@ -6,13 +6,13 @@ facts 是產品定義與規格的單一來源，記錄每個版本是什麼、�
 
 ## 套件
 
-| 套件                 | 內容                                                                                                             | 發布到哪    |
-| :------------------- | :--------------------------------------------------------------------------------------------------------------- | :---------- |
-| `ai-agent-facts`     | AI agent 產品的 facts（claude-code、claude-desktop、codex）                                                      | npm（公開） |
-| `os-facts`           | 作業系統的 facts（目前還沒有 component）                                                                         | npm（公開） |
-| `devtool-facts`      | 開發工具的 facts（gfm、gh、git、go、octokit-auth-app、pnpm、release-please、semver、tart、typescript、wrangler） | npm（公開） |
-| `distribution-facts` | 發行與上架管道的 facts（app-store、apple-notarization、crates-io、google-play、npm、pypi、sparkle）              | npm（公開） |
-| `service-facts`      | 雲端服務的 facts（cloudflare-flagship、cloudflare-r2、github、github-actions）                                   | npm（公開） |
+| 套件                 | 內容                                                                                                                  | 發布到哪    |
+| :------------------- | :-------------------------------------------------------------------------------------------------------------------- | :---------- |
+| `ai-agent-facts`     | AI agent 產品的 facts（claude-code、claude-desktop、codex）                                                           | npm（公開） |
+| `os-facts`           | 作業系統的 facts（目前還沒有 component）                                                                              | npm（公開） |
+| `devtool-facts`      | 開發工具的 facts（gfm、gh、git、go、octokit-auth-app、pnpm、release-please、semver、tart、typescript、wrangler）      | npm（公開） |
+| `distribution-facts` | 發行與上架管道的 facts（app-store、apple-notarization、crates-io、google-play、npm、pypi、sparkle）                   | npm（公開） |
+| `service-facts`      | 雲端服務的 facts（cloudflare-access、cloudflare-flagship、cloudflare-r2、cloudflare-workers、github、github-actions） | npm（公開） |
 
 本倉庫發布這 5 個匯總套件。每個匯總套件把所屬 component 的 facts 放在子路徑 `<匯總套件>/<component>`，例如 `readFacts('ai-agent-facts/claude-code')`。component 套件放在 `packages/<匯總套件>/<component>/`，名稱是 `<component>-facts`，是 `private: true` 的工作區套件，不發布，只用來撰寫與建置。撰寫、檢查、建置、讀取與比對 facts 的工具由 npm 的 `fact-kit` 套件提供（原始碼在倉庫 promptex-ai/fact-kit），各套件以它建置。fact-kit 自己的 facts 由 npm 的 `fact-kit-facts` 提供。
 
@@ -26,8 +26,10 @@ facts 是產品定義與規格的單一來源，記錄每個版本是什麼、�
 | `apple-notarization`  | `distribution-facts` | `distribution-facts/apple-notarization` | apple-notarization             |
 | `claude-code`         | `ai-agent-facts`     | `ai-agent-facts/claude-code`            | claude-code                    |
 | `claude-desktop`      | `ai-agent-facts`     | `ai-agent-facts/claude-desktop`         | claude-desktop                 |
+| `cloudflare-access`   | `service-facts`      | `service-facts/cloudflare-access`       | （新增，拆分前不存在）         |
 | `cloudflare-flagship` | `service-facts`      | `service-facts/cloudflare-flagship`     | （新增，拆分前不存在）         |
 | `cloudflare-r2`       | `service-facts`      | `service-facts/cloudflare-r2`           | cloudflare-r2                  |
+| `cloudflare-workers`  | `service-facts`      | `service-facts/cloudflare-workers`      | （新增，拆分前不存在）         |
 | `codex`               | `ai-agent-facts`     | `ai-agent-facts/codex`                  | codex                          |
 | `crates-io`           | `distribution-facts` | `distribution-facts/crates-io`          | crates-io                      |
 | `gfm`                 | `devtool-facts`      | `devtool-facts/gfm`                     | github                         |

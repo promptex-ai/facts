@@ -433,12 +433,18 @@ importers:
 
   packages/service-facts:
     devDependencies:
+      cloudflare-access-facts:
+        specifier: workspace:*
+        version: link:cloudflare-access
       cloudflare-flagship-facts:
         specifier: workspace:*
         version: link:cloudflare-flagship
       cloudflare-r2-facts:
         specifier: workspace:*
         version: link:cloudflare-r2
+      cloudflare-workers-facts:
+        specifier: workspace:*
+        version: link:cloudflare-workers
       fact-kit:
         specifier: ^0.10.0
         version: 0.10.0(oxc-parser@0.155.0)(prettier@3.9.10)(typescript@7.0.2)
@@ -448,6 +454,15 @@ importers:
       github-facts:
         specifier: workspace:*
         version: link:github
+
+  packages/service-facts/cloudflare-access:
+    devDependencies:
+      fact-kit:
+        specifier: ^0.10.0
+        version: 0.10.0(oxc-parser@0.155.0)(prettier@3.9.10)(typescript@7.0.2)
+      oxc-parser:
+        specifier: ^0.155.0
+        version: 0.155.0
 
   packages/service-facts/cloudflare-flagship:
     devDependencies:
@@ -459,6 +474,15 @@ importers:
         version: 0.155.0
 
   packages/service-facts/cloudflare-r2:
+    devDependencies:
+      fact-kit:
+        specifier: ^0.10.0
+        version: 0.10.0(oxc-parser@0.155.0)(prettier@3.9.10)(typescript@7.0.2)
+      oxc-parser:
+        specifier: ^0.155.0
+        version: 0.155.0
+
+  packages/service-facts/cloudflare-workers:
     devDependencies:
       fact-kit:
         specifier: ^0.10.0
