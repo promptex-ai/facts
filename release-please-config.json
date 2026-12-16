@@ -30,20 +30,8 @@
     }
   ],
   "packages": {
-    "packages/ai-agent-facts": {
-      "component": "ai-agent-facts",
-      "release-type": "node"
-    },
-    "packages/os-facts": {
-      "component": "os-facts",
-      "release-type": "node"
-    },
     "packages/devtool-facts": {
       "component": "devtool-facts",
-      "release-type": "node"
-    },
-    "packages/distribution-facts": {
-      "component": "distribution-facts",
       "release-type": "node"
     },
     "packages/service-facts": {
@@ -52,5 +40,5 @@
     }
   },
   "plugins": [],
-  "last-release-sha": "5ec4be5671327b2cd2d49cb95104a57611fe090d"
+  "last-release-sha": "804c195407ad3c3fd1583ba9abc37b9661245ba0"
 }
