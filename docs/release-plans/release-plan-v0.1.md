@@ -121,6 +121,24 @@
 - 破壞性變更：無。os-facts、devtool-facts、service-facts 只新增 fact，但 0.x 的 `feat` 升 minor，依賴 `^0.1.0` 或 `^0.4.0` 的消費者要改依賴範圍才拿得到新版
 - 退法：同下方 Rollback，修補從 `v0.1.6` 重建
 
+## v0.1.7（維護型）
+
+- 產品版號：`v0.1.7`，從 `v0.1.6` 重建 `release/v0.1`，以 `cut-release.sh --line 0.1 --units devtool-facts,service-facts --from v0.1.6 --stage ga` 開線，修正用 `git cherry-pick -x` 帶入
+- 入版單元：devtool-facts、service-facts，從 GA 起步，發到 npm 的 `latest`
+
+| PR  | 單元          | 單元版號 | 內容                                                                  |
+| :-- | :------------ | :------- | :-------------------------------------------------------------------- |
+| #92 | service-facts | 0.6.0    | 新增 cloudflare-flagship 的 facts                                     |
+| #93 | devtool-facts | 0.6.0    | 補 flagship 指令與 delete 缺 KV 權限時的結束碼                        |
+| #94 | service-facts | 0.6.0    | 補遮蔽值不能設成 output 與 Dependabot 觸發的 run                      |
+| #95 | service-facts | 0.6.0    | 補 OIDC token 的 ref 依事件不同                                       |
+| #96 | service-facts | 0.6.0    | 補 GitHub Packages 與 Cloudflare 刪除資源的 facts，新增兩個 component |
+| #97 | devtool-facts | 0.6.0    | 補 wrangler delete 刪除 Worker 的行為                                 |
+
+- 單元版號：devtool-facts 0.6.0、service-facts 0.6.0，正式版號以 release-please 算出的為準
+- 破壞性變更：無。兩個單元只新增 fact 與子路徑，但 0.x 的 `feat` 升 minor，依賴 `^0.5.0` 的消費者要改依賴範圍才拿得到新版
+- 退法：同下方 Rollback，修補從 `v0.1.7` 重建
+
 ## Rollback
 
 - 可回退：npm 上已發布的版本原則上不撤回。有問題的版本用 `npm deprecate` 標記，修正走修補發布。
@@ -135,3 +153,4 @@
 - 0.1.4：維護型，service-facts 0.3.0
 - 0.1.5：維護型，service-facts 0.4.0
 - 0.1.6：維護型，ai-agent-facts 0.1.2、os-facts 0.2.0、devtool-facts 0.5.0、distribution-facts 0.1.1、service-facts 0.5.0
+- 0.1.7：維護型，devtool-facts 0.6.0、service-facts 0.6.0
