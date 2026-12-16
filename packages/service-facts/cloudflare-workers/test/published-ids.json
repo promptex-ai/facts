@@ -1,0 +1,11 @@
+{
+  "baseline": "unreleased",
+  "removed": [],
+  "ids": {
+    "cloudflare-workers": [
+      "cloudflare-workers.custom-domain-delete-certificate",
+      "cloudflare-workers.delete-script-force",
+      "cloudflare-workers.durable-object-class-delete"
+    ]
+  }
+}
